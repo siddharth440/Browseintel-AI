@@ -61,6 +61,12 @@ npm install
 npx playwright install chromium
 ```
 
+## Deploy to Render
+
+This repository includes a Render Blueprint (`render.yaml`) and Dockerfile. In Render, choose **New → Blueprint**, connect this GitHub repository, and deploy the `browserintel-ai` service. Render will build the Playwright Chromium runtime and use `/api/health` for health checks.
+
+The Blueprint uses Render's free instance with an ephemeral filesystem: SQLite history, logs, downloads, and screenshots can be lost when the service restarts or redeploys. Add a paid persistent disk and point `SQLITE_DB_PATH`, `EXECUTION_LOGS_DIR`, `SCREENSHOTS_DIR`, and `DOWNLOADS_DIR` to paths on its mount if data must persist. `GEMINI_API_KEY` is optional; without it, the service uses Controlled Test Mode.
+
 ## Configuration
 
 1. Copy the environment template:

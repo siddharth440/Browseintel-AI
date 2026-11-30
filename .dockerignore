@@ -1,0 +1,17 @@
+node_modules/
+.git/
+.github/
+.devcontainer/
+data/
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.zip
+tests/
+playwright-report/
+test-results/
+browser-profiles/

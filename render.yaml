@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: browserintel-ai
+    runtime: docker
+    plan: starter
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: HEADLESS_BROWSER
+        value: "true"
+      - key: ALLOW_CONTROLLED_TEST_LAB
+        value: "true"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
